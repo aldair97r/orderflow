@@ -15,6 +15,8 @@ public sealed class OrderLine : Entity<OrderLineId>
         Quantity = quantity;
     }
 
+    private OrderLine() : base(default) { UnitPrice = null!; } // EF Core
+
     public ProductId ProductId { get; private set; }
     public Money UnitPrice { get; private set; }
     public int Quantity { get; private set; }

@@ -25,6 +25,8 @@ public sealed class Order : AggregateRoot<OrderId>
         Status = OrderStatus.Pending;
     }
 
+    private Order() : base(default) { } // EF Core
+
     public CustomerId CustomerId { get; private set; }
     public StoreId StoreId { get; private set; }
     public OrderStatus Status { get; private set; }

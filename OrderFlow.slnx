@@ -25,6 +25,9 @@
     <Project Path="src/Modules/Ordering/Infrastructure/OrderFlow.Ordering.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Shared/" />
+  <Folder Name="/src/Shared/BuildingBlocks.Application/">
+    <Project Path="src/Shared/BuildingBlocks.Application/OrderFlow.BuildingBlocks.Application.csproj" />
+  </Folder>
   <Folder Name="/src/Shared/BuildingBlocks/">
     <Project Path="src/Shared/BuildingBlocks/OrderFlow.BuildingBlocks.csproj" />
   </Folder>
