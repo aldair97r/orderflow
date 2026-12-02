@@ -17,6 +17,7 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
       - run: dotnet test --no-build -c Release
+      - run: docker build -f src/Worker/Dockerfile -t orderflow-worker:${{ github.sha }} .
 
   docker:
     runs-on: ubuntu-latest
