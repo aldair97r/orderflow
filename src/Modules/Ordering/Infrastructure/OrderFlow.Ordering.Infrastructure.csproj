@@ -2,6 +2,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Application\OrderFlow.Ordering.Application.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks.Infrastructure\OrderFlow.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\Contracts\OrderFlow.Ordering.Contracts.csproj" />
+    <ProjectReference Include="..\..\Inventory\Contracts\OrderFlow.Inventory.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -2,6 +2,14 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Application\OrderFlow.Inventory.Application.csproj" />
+    <ProjectReference Include="..\..\..\Shared\BuildingBlocks.Infrastructure\OrderFlow.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\Contracts\OrderFlow.Inventory.Contracts.csproj" />
+    <ProjectReference Include="..\..\Ordering\Contracts\OrderFlow.Ordering.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
   </ItemGroup>
 
   <PropertyGroup>

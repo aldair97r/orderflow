@@ -8,6 +8,9 @@
   <Folder Name="/src/Modules/Inventory/Application/">
     <Project Path="src/Modules/Inventory/Application/OrderFlow.Inventory.Application.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Inventory/Contracts/">
+    <Project Path="src/Modules/Inventory/Contracts/OrderFlow.Inventory.Contracts.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Inventory/Domain/">
     <Project Path="src/Modules/Inventory/Domain/OrderFlow.Inventory.Domain.csproj" />
   </Folder>
@@ -18,6 +21,9 @@
   <Folder Name="/src/Modules/Ordering/Application/">
     <Project Path="src/Modules/Ordering/Application/OrderFlow.Ordering.Application.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Ordering/Contracts/">
+    <Project Path="src/Modules/Ordering/Contracts/OrderFlow.Ordering.Contracts.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Ordering/Domain/">
     <Project Path="src/Modules/Ordering/Domain/OrderFlow.Ordering.Domain.csproj" />
   </Folder>
@@ -27,6 +33,9 @@
   <Folder Name="/src/Shared/" />
   <Folder Name="/src/Shared/BuildingBlocks.Application/">
     <Project Path="src/Shared/BuildingBlocks.Application/OrderFlow.BuildingBlocks.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/BuildingBlocks.Infrastructure/">
+    <Project Path="src/Shared/BuildingBlocks.Infrastructure/OrderFlow.BuildingBlocks.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Shared/BuildingBlocks/">
     <Project Path="src/Shared/BuildingBlocks/OrderFlow.BuildingBlocks.csproj" />
