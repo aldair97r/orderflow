@@ -2,6 +2,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY Directory.Build.props ./
 COPY src/Shared/BuildingBlocks/OrderFlow.BuildingBlocks.csproj src/Shared/BuildingBlocks/
+COPY src/Shared/BuildingBlocks.Application/OrderFlow.BuildingBlocks.Application.csproj src/Shared/BuildingBlocks.Application/
 COPY src/Modules/Ordering/Domain/OrderFlow.Ordering.Domain.csproj src/Modules/Ordering/Domain/
 COPY src/Modules/Ordering/Application/OrderFlow.Ordering.Application.csproj src/Modules/Ordering/Application/
 COPY src/Modules/Ordering/Infrastructure/OrderFlow.Ordering.Infrastructure.csproj src/Modules/Ordering/Infrastructure/
