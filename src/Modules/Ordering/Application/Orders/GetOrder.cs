@@ -9,7 +9,7 @@ public sealed record OrderLineResponse(Guid ProductId, decimal UnitPrice, int Qu
 
 public sealed record OrderResponse(
     Guid Id, Guid StoreId, string Status, decimal Total, string Currency,
-    DateTimeOffset CreatedAt, IReadOnlyList<OrderLineResponse> Lines);
+    DateTimeOffset CreatedAt, string? RejectionReason, IReadOnlyList<OrderLineResponse> Lines);
 
 public sealed record GetOrderQuery(Guid OrderId, Guid CustomerId) : IRequest<Result<OrderResponse>>;
 
@@ -23,7 +23,7 @@ internal sealed class GetOrderHandler(IOrderRepository orders) : IRequestHandler
 
         return new OrderResponse(
             order.Id.Value, order.StoreId.Value, order.Status.ToString(),
-            order.Total.Amount, order.Total.Currency, order.CreatedAt,
+            order.Total.Amount, order.Total.Currency, order.CreatedAt, order.RejectionReason,
             [.. order.Lines.Select(l => new OrderLineResponse(l.ProductId.Value, l.UnitPrice.Amount, l.Quantity, l.LineTotal.Amount))]);
     }
 }
