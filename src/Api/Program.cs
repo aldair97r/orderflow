@@ -15,6 +15,7 @@ using OrderFlow.BuildingBlocks.Application;
 using OrderFlow.Ordering.Application;
 using OrderFlow.Ordering.Infrastructure;
 using StackExchange.Redis;
+using OrderFlow.Api.Realtime;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,8 @@ var postgres = builder.Configuration.GetConnectionString("Postgres")
     ?? throw new InvalidOperationException("Falta ConnectionStrings:Postgres.");
 var redis = builder.Configuration.GetConnectionString("Redis")
     ?? throw new InvalidOperationException("Falta ConnectionStrings:Redis.");
+var rabbitMq = builder.Configuration.GetConnectionString("RabbitMq")
+    ?? throw new InvalidOperationException("Falta ConnectionStrings:RabbitMq.");
 
 // ---------- Transversal ----------
 builder.Services.AddSingleton(TimeProvider.System);
@@ -48,6 +51,7 @@ builder.Services.AddMediatR(cfg =>
 });
 builder.Services.AddValidatorsFromAssembly(OrderingApplication.Assembly, includeInternalTypes: true);
 builder.Services.AddOrderingInfrastructure(postgres);
+builder.Services.AddRealtime(redis, rabbitMq);
 
 // ---------- Auth ----------
 builder.Services.AddDbContext<AuthDbContext>(options => options
@@ -75,6 +79,18 @@ builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationSc
             RoleClaimType = AuthClaims.Role,
             ClockSkew = TimeSpan.FromSeconds(30),
         };
+        // Un navegador no puede poner cabeceras en un WebSocket: SignalR envía el token en la query.
+        // Solo se acepta en /hubs, para no aceptar tokens en la URL en el resto de la API.
+        bearer.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = ctx =>
+            {
+                var token = ctx.Request.Query["access_token"].ToString();
+                if (!string.IsNullOrEmpty(token) && ctx.HttpContext.Request.Path.StartsWithSegments("/hubs"))
+                    ctx.Token = token;
+                return Task.CompletedTask;
+            },
+        };
     });
 
 builder.Services.AddAuthorizationBuilder()
@@ -100,6 +116,7 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = c => c.
 app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = c => c.Tags.Contains("ready") });
 app.MapAuthEndpoints();
 app.MapOrderEndpoints();
+app.MapHub<OrderHub>("/hubs/orders");
 
 if (app.Environment.IsDevelopment())
     await DevSeeder.SeedAsync(app.Services, app.Configuration);

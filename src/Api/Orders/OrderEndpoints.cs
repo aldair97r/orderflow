@@ -27,6 +27,10 @@ public static class OrderEndpoints
         store.MapPost("/{id:guid}/complete-pickup", (Guid id, ClaimsPrincipal user, ISender sender, CancellationToken ct) =>
             Advance(id, OrderAction.CompletePickup, user, sender, ct));
 
+        customer.MapGet("/", GetMyOrders);
+        store.MapGet("/", GetStoreOrders);
+        app.MapGet("/api/v1/products", GetProducts).WithTags("Catalog").RequireAuthorization();
+
         return app;
     }
 
@@ -63,4 +67,17 @@ public static class OrderEndpoints
         var result = await sender.Send(new AdvanceOrderCommand(id, user.GetStoreId(), action), ct);
         return result.IsSuccess ? Results.NoContent() : result.Error.ToProblem();
     }
+
+    private static readonly string[] ActiveStatuses = ["Pending", "Confirmed", "Preparing", "ReadyForPickup"];
+
+    private static async Task<IResult> GetMyOrders(ClaimsPrincipal user, ISender sender, CancellationToken ct) =>
+        Results.Ok(await sender.Send(new GetMyOrdersQuery(user.GetUserId()), ct));
+
+    private static async Task<IResult> GetStoreOrders(
+        string[]? status, ClaimsPrincipal user, ISender sender, CancellationToken ct) =>
+        Results.Ok(await sender.Send(
+            new GetStoreOrdersQuery(user.GetStoreId(), status is { Length: > 0 } ? status : ActiveStatuses), ct));
+
+    private static async Task<IResult> GetProducts(ISender sender, CancellationToken ct) =>
+        Results.Ok(await sender.Send(new GetProductsQuery(), ct));
 }
