@@ -21,6 +21,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<OrderingDbContext>());
         services.AddScoped<IOrderRepository, OrderRepository>();
         services.AddScoped<IProductPriceReader, ProductPriceReader>();
+        services.AddScoped<IOrderReadService, OrderReadService>();
 
         return services;
     }

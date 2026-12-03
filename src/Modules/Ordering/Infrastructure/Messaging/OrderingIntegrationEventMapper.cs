@@ -23,6 +23,12 @@ internal sealed class OrderingIntegrationEventMapper : IIntegrationEventMapper
                 [.. order.Lines.Select(l => new OrderLineItem(l.ProductId.Value, l.Quantity))],
                 e.OccurredAt),
         },
+        OrderStatusChanged e when aggregate is Order order => new object[]
+        {
+            new OrderStatusChangedIntegrationEvent(
+                e.OrderId.Value, order.CustomerId.Value, order.StoreId.Value,
+                e.From.ToString(), e.To.ToString(), e.OccurredAt),
+        },
         _ => Array.Empty<object>(),
     };
 }

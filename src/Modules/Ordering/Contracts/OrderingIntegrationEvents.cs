@@ -7,3 +7,6 @@ public sealed record OrderPlacedIntegrationEvent(
 
 public sealed record OrderCancelledIntegrationEvent(
     Guid OrderId, Guid StoreId, bool StockWasReserved, IReadOnlyList<OrderLineItem> Lines, DateTimeOffset OccurredAt);
+
+public sealed record OrderStatusChangedIntegrationEvent(
+    Guid OrderId, Guid CustomerId, Guid StoreId, string FromStatus, string ToStatus, DateTimeOffset OccurredAt);
