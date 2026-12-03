@@ -5,3 +5,5 @@
 .vscode
 web/node_modules
 .env
+**/node_modules
+web/dist
